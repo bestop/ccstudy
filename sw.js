@@ -1,10 +1,11 @@
 /* 辰辰学习天地 · 离线缓存
    策略：页面导航 network-first（有网拿最新版，断网用缓存），静态资源 cache-first。
    发版时改 CACHE 版本号即可清理旧缓存。 */
-var CACHE = 'ccstudy-v1';
+var CACHE = 'ccstudy-v2';
 var ASSETS = [
   './',
   './index.html',
+  './data/review-data.js',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-maskable.svg'

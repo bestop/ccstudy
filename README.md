@@ -6,7 +6,7 @@
 
 - 正式地址：<https://cc.hikid.org>（GitHub Pages，绑定域名见仓库根目录 `CNAME` 文件）
 - 原始部署地址：<https://chenchen-study-68018.app.workbuddy.host/?sharecode=P45ADGRWM2>
-- 本仓库为该站点的完整源码备份（单文件 `index.html`，约 1 MB，含全部题库与逻辑）。
+- 本仓库为该站点的完整源码：`index.html`（页面与逻辑）+ `data/review-data.js`（期末复习/同步练习题库数据，上下册）。
 
 ## 功能模块
 
@@ -35,7 +35,8 @@
 
 ## 技术说明
 
-- 纯静态单页应用：HTML + CSS + 原生 JavaScript，全部内容内联于 `index.html`
+- 纯静态单页应用：HTML + CSS + 原生 JavaScript；题库数据拆在 `data/review-data.js`（`REVIEW_DATA`，上册 t1 / 下册 t2），页面同步加载
+- 题库校验：`node scripts/validate.mjs`（结构、去重、选项/答案一致性、站点引用），CI 在 push/PR 时自动运行
 - PWA：`manifest.json` + `sw.js` + `icons/`，可添加到主屏幕，首次打开后可离线使用（页面 network-first，断网自动用缓存）
 - 单词与古诗朗读使用浏览器自带 `speechSynthesis` API
 - 学习记录（星星、错题、打卡、掌握度）保存在浏览器 `localStorage`（键 `wb_xxly_v1`），不跨设备同步；页面内置「导出 / 导入备份」功能
