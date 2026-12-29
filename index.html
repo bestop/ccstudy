@@ -932,6 +932,25 @@ input,select{font-family:inherit}
 .rv-summary span{font-size:12.5px;color:var(--ink2);font-weight:700}
 .rv-empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:12.5px}
 .rv-tipbar{margin:8px 0 12px;padding:8px 11px;border-radius:10px;background:var(--yellow-l);color:var(--yellow-d);font-size:11.5px;font-weight:700;line-height:1.6}
+.rv-mockgrid.two{grid-template-columns:repeat(2,1fr);margin:0 0 12px}
+.rv-overview{margin:0 0 12px;border:1px solid #E9EEF6;border-radius:14px;background:#fff;overflow:hidden}
+.rv-overview summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rv-overview summary::-webkit-details-marker{display:none}
+.rv-overview summary small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.rv-overview summary::after{content:'▾';margin-left:auto;color:var(--muted);transition:transform .16s}
+.rv-overview[open] summary::after{transform:rotate(180deg)}
+.rv-overview[open] summary{border-bottom:1px dashed #EDF0F5}
+.rv-ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding:12px}
+.rv-ovcell{border:1px solid #EEF1F7;border-radius:12px;padding:10px 11px;background:#FBFCFE;display:flex;flex-direction:column;gap:5px}
+.rv-ovcell b{font-size:12.5px;color:var(--ink)}
+.rv-ovcell .s{font-size:11px;color:var(--muted);line-height:1.5}
+.rv-ovcell .k{display:flex;flex-wrap:wrap;gap:4px}
+.rv-ovcell .k span{font-size:10.5px;background:var(--yellow-l);color:var(--yellow-d);border-radius:6px;padding:1px 6px;font-weight:700}
+.rv-ovcell .f{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px}
+.rv-ovcell .f small{font-size:11px;color:var(--ink2);font-weight:700}
+.rv-ovcell .f button{min-height:30px;padding:0 10px;border:none;border-radius:9px;background:var(--blue-l);color:var(--blue-d);font-weight:800;font-size:11.5px;cursor:pointer}
+.ut-pane .rv-next{margin-top:4px}
+.ut-pane .rv-next button{background:var(--blue);color:#fff}
 @media(max-width:640px){
   .en-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .en-tabs .en-tab{flex:0 0 auto;white-space:nowrap;padding:0 12px;font-size:12px}
@@ -1100,14 +1119,16 @@ input,select{font-family:inherit}
 
     <!-- 数学王国 -->
     <section class="view" id="view-math">
-      <div class="en-tabs" id="rvMathTabs" style="margin-bottom:12px"><button class="en-tab on" data-rv-act="math-tab" data-rv-mt="review">📚 期末复习</button><button class="en-tab" data-rv-act="math-tab" data-rv-mt="fun">🎮 趣味练习</button></div>
+      <div class="en-tabs" id="rvMathTabs" style="margin-bottom:12px"><button class="en-tab on" data-rv-act="math-tab" data-rv-mt="fun">📖 同步练习</button><button class="en-tab" data-rv-act="math-tab" data-rv-mt="review">📚 期末复习</button></div>
       <div id="rvMathOriginal" style="display:none">
-      <div class="rv-funtip">🌱 平时学习 · 趣味练习：按单元读懂要点，再玩口算热身、概念小问答；期末系统复习请看「📚 期末复习」。</div>
+      <div class="rv-funtip">🌱 同步练习：跟着课堂进度走——先做「单元预习」读懂要点，再用「口算与逻辑」巩固，最后做「单元测试」检验掌握情况；期末冲刺请看「📚 期末复习」。</div>
       <div class="en-tabs rv-subtabs" id="mathFunTabs">
         <button class="en-tab on" data-pv-act="math-fun" data-pv-mft="preview">🌟 单元预习</button>
         <button class="en-tab" data-pv-act="math-fun" data-pv-mft="games">🎲 口算与逻辑</button>
+        <button class="en-tab" data-pv-act="math-fun" data-pv-mft="ut">📝 单元测试</button>
       </div>
       <div id="mathPane-preview"></div>
+      <div id="mathPane-ut" class="ut-pane" data-ut-sub="math" style="display:none"></div>
       <div id="mathPane-games" style="display:none">
       <div class="subtabs"><button class="subtab on" data-sub="math">数学王国</button><button class="subtab" data-sub="logic">逻辑挑战</button></div>
       <div class="page-head">
@@ -1190,18 +1211,18 @@ input,select{font-family:inherit}
         <p>上海教育出版社《英语》五·四学制五年级上册（2024 新版）10 个主题单元。按单元背单词、练句型，点卡片就能听发音，学会了就打个勾。</p>
       </div>
       <div class="en-tabs" id="enTabs">
-        <button class="en-tab on" data-tab="review">📚 期末复习</button>
-        <button class="en-tab" data-tab="fun">🎮 趣味练习</button>
+        <button class="en-tab on" data-tab="fun">📖 同步练习</button>
+        <button class="en-tab" data-tab="review">📚 期末复习</button>
       </div>
 
       <!-- Tab 1: 按单元背单词 -->
       <div id="enPane-fun" style="display:none">
-      <div class="rv-funtip">🌱 平时学习 · 趣味练习：按单元先预习新知，再玩听音选词、中英配对、拼词与句型热身；期末系统复习请看「📚 期末复习」。</div>
+      <div class="rv-funtip">🌱 同步练习：跟着课堂进度走——先做「单元预习」，再「按单元背单词」「练句型」巩固，最后做「单元测试」检验掌握情况；期末冲刺请看「📚 期末复习」。</div>
       <div class="en-tabs rv-subtabs" id="enFunTabs">
         <button class="en-tab on" data-tab="preview">🌟 单元预习</button>
         <button class="en-tab" data-tab="words">按单元背单词</button>
         <button class="en-tab" data-tab="sentences">英语句型专项</button>
-        <button class="en-tab" data-tab="quiz">单元小测</button>
+        <button class="en-tab" data-tab="ut">📝 单元测试</button>
       </div>
       <div id="enPane-preview"></div>
       <div id="enPane-words">
@@ -1248,26 +1269,7 @@ input,select{font-family:inherit}
         </div>
       </div>
 
-      <!-- Tab 3: 单元小测 -->
-      <div id="enPane-quiz" style="display:none">
-        <div class="card">
-          <div class="row-between" style="margin-bottom:10px">
-            <div class="sec-title" style="margin:0"><div class="ttl"><span class="dot" style="background:#6BA5DC"></span>我的成绩单</div></div>
-            <span class="chip pink" id="uqTotalStars">合计 0 星</span>
-          </div>
-          <p class="hint" style="margin:0 0 12px">每个单元一套小测，词汇 + 句型混合出题。每单元最高可得 3 星，达标就能点亮星星。</p>
-          <div class="uq-score-grid" id="uqScoreGrid"></div>
-        </div>
-        <div class="card">
-          <div class="row-between" style="margin-bottom:12px">
-            <div class="sec-title" style="margin:0"><div class="ttl"><span class="dot" style="background:#2FC5B5"></span>开始小测</div></div>
-            <span class="chip teal" id="uqUnitChip">Unit 1</span>
-          </div>
-          <div class="unit-strip" id="uqUnitStrip"></div>
-          <div class="diff-strip" id="enDiffStrip"></div>
-          <div class="uq-box" id="uqBox"></div>
-        </div>
-      </div>
+      <div id="enPane-ut" class="ut-pane" data-ut-sub="en" style="display:none"></div>
       </div>
       <div id="enPane-review" style="display:none"></div>
 
@@ -1280,11 +1282,11 @@ input,select{font-family:inherit}
         <p>人教《语文》五·四学制五年级上册（部编版）专项练习：字词、语句、阅读、日积月累、作文五大类，答错的题会自动收进错题本。</p>
       </div>
       <div class="en-tabs" id="cnTabs">
-        <button class="en-tab on" data-tab="review">📚 期末复习</button>
-        <button class="en-tab" data-tab="fun">🎮 趣味练习</button>
+        <button class="en-tab on" data-tab="fun">📖 同步练习</button>
+        <button class="en-tab" data-tab="review">📚 期末复习</button>
       </div>
       <div id="cnPane-original" style="display:none">
-      <div class="rv-funtip">🌱 平时学习 · 趣味练习：按单元认读词语、朗读古诗、补诗句与成语，轻松预习新课；期末系统复习请看「📚 期末复习」。</div>
+      <div class="rv-funtip">🌱 同步练习：跟着课堂进度走——先做「单元预习」，再按字词、语句、阅读、日积月累、作文分项巩固，最后做「单元测试」检验掌握情况；期末冲刺请看「📚 期末复习」。</div>
       <div class="en-tabs rv-subtabs" id="cnFunTabs">
         <button class="en-tab on" data-tab="preview">🌟 单元预习</button>
         <button class="en-tab" data-tab="words">字词基础</button>
@@ -1292,8 +1294,10 @@ input,select{font-family:inherit}
         <button class="en-tab" data-tab="read">阅读理解</button>
         <button class="en-tab" data-tab="acc">日积月累</button>
         <button class="en-tab" data-tab="write">作文锦囊</button>
+        <button class="en-tab" data-tab="ut">📝 单元测试</button>
       </div>
       <div id="cnPane-preview"></div>
+      <div id="cnPane-ut" class="ut-pane" data-ut-sub="cn" style="display:none"></div>
       <div class="card" id="cnPane-games">
         <div class="row-between" style="margin-bottom:10px">
           <div class="sec-title" style="margin:0"><div class="ttl"><span class="dot" id="cnDot" style="background:#E5A93A"></span><span id="cnTtl">字词基础</span></div></div>
@@ -1414,7 +1418,7 @@ var rvUI = {
   math:{unit:1, lv:0, answers:{}},
   mock:{subj:'', list:[], answers:{}, done:false, score:0, title:''}
 };
-var rvRuntime = {mathTab:'review'};
+var rvRuntime = {mathTab:'fun', mockFrom:''};
 
 function rvTerm(){ return (state && state.term === '2') ? '2' : '1'; }
 function rvTermName(){ return rvTerm() === '2' ? '下册' : '上册'; }
@@ -1430,6 +1434,7 @@ function rvEnsure(){
     if(!o.done || typeof o.done !== 'object') o.done = {};
     if(!o.mock || typeof o.mock !== 'object') o.mock = {};
     if(!o.poems || typeof o.poems !== 'object') o.poems = {};
+    if(!o.ut || typeof o.ut !== 'object') o.ut = {};
     if(!o.preview || typeof o.preview !== 'object') o.preview = {done:{}, read:{}};
     if(!o.preview.done || typeof o.preview.done !== 'object') o.preview.done = {};
     if(!o.preview.read || typeof o.preview.read !== 'object') o.preview.read = {};
@@ -1785,6 +1790,44 @@ function rvPointsHtml(subj, unit, rev){
   return h;
 }
 
+/* ========== 期末模拟卷入口 + 全册知识点速览 ========== */
+function rvMockEntryHtml(subj){
+  var ms = {en:'english', cn:'chinese', math:'math'}[subj];
+  var best = rvRev().mock[ms];
+  var nm = {en:'英语', cn:'语文', math:'数学'}[subj];
+  return '<div class="rv-mockgrid two">'
+    + '<div class="rv-mockcard"><b>🎓 期末模拟卷 · ' + nm + '（' + rvTermName() + '）</b>'
+    + '<small>30 题 · 100 分制 · 按校内期末卷难度组卷，即时判分与解析</small>'
+    + '<div class="rv-best">最好成绩：' + (best != null ? best + ' 分' : '暂无') + '</div>'
+    + '<button data-rv-act="mock-go" data-rv-sub="' + subj + '" data-rv-s="' + ms + '">开始模拟考试</button></div>'
+    + '<div class="rv-mockcard"><b>🧭 三科模拟总览</b><small>语文 · 数学 · 英语三科模拟卷与历次最好成绩</small>'
+    + '<div class="rv-best">三科任选，随时模拟</div>'
+    + '<button data-rv-act="mock-go" data-rv-sub="' + subj + '">进入期末模拟</button></div></div>';
+}
+function rvOverviewHtml(subj, rev){
+  var d = rvData(), h = '<details class="rv-overview"><summary>📚 全册知识点速览 <small>点开查看每个单元的要点与练习情况</small></summary><div class="rv-ovgrid">';
+  var en = {};
+  (d.enUnits || []).forEach(function(p){ if(p && p[0]) en[p[0]] = p[1]; });
+  rvUnitList(subj).forEach(function(x){
+    if(x.u === 'all' || x.u === 'poems') return;
+    var u = x.u, sub = '', keys = [], info;
+    if(subj === 'math'){ info = (d.mathUnits || [])[Number(u) - 1]; if(info){ sub = info.sub || ''; keys = info.keys || []; } }
+    else if(subj === 'cn'){ info = (d.chineseUnits || [])[Number(u) - 1]; if(info){ sub = info.sub || ''; keys = (info.keys || []).concat(info.garden ? ['日积月累'] : []); } }
+    else{
+      var ws = (d.words || {})[u] || [], ss = (d.sentences || {})[u] || [];
+      sub = (ws.length || ss.length) ? (ws.length + ' 个核心词汇 · ' + ss.length + ' 组句型') : '综合提升专项 · 汇总全册词汇、句型与语法';
+    }
+    var pool = rvPool(subj, u, 0), done = pool.filter(function(q){ return rev.done[rvQid(subj, q)]; }).length;
+    var nm = x.name + (subj === 'en' && en[x.name] ? ' ' + en[x.name] : '');
+    h += '<div class="rv-ovcell"><b>' + esc(nm) + '</b>'
+      + (sub ? '<span class="s">' + esc(sub) + '</span>' : '')
+      + (keys.length ? '<span class="k">' + keys.slice(0, 4).map(function(k){ return '<span>' + esc(k) + '</span>'; }).join('') + '</span>' : '')
+      + '<div class="f"><small>已练 ' + done + ' / ' + pool.length + ' 题</small>'
+      + '<button data-rv-act="unit" data-rv-sub="' + subj + '" data-rv-u="' + esc(u) + '">去复习</button></div></div>';
+  });
+  return h + '</div></details>';
+}
+
 /* ========== 统一单元页渲染 ========== */
 function rvRenderPane(subj){
   var box = subj === 'en' ? $('enPane-review') : subj === 'cn' ? $('cnPane-review') : $('rvMathPane');
@@ -1797,20 +1840,22 @@ function rvRenderPane(subj){
   var isSpecial = (ui.unit === 'all' || ui.unit === 'poems' || ui.unit === '过去式' || ui.unit === '提升训练' || ui.unit === '综合提升');
 
   var h = '<div class="rv-bar"><div><div class="rv-title">期末复习 · ' + names[subj] + '（' + rvTermName() + '）</div>'
-    + '<div class="rv-sub">按单元学习知识点，再练本单元题库 · 答对得星星，答错自动进错题本</div></div>'
+    + '<div class="rv-sub">期末冲刺三步走：① 梳理全册知识点 → ② 按单元分层训练 → ③ 期末模拟考试 · 答对得星星，答错自动进错题本</div></div>'
     + '<span class="pill">' + doneTotal + ' 题已练</span></div>';
+  h += rvMockEntryHtml(subj);
+  h += rvOverviewHtml(subj, rev);
   h += '<div class="rv-chips">' + list.map(function(x){
     return '<button class="rv-chip' + (String(x.u) === String(ui.unit) ? ' on' : '') + '" '
       + 'data-rv-act="unit" data-rv-sub="' + subj + '" data-rv-u="' + esc(x.u) + '">' + esc(x.short) + '</button>';
   }).join('') + '</div>';
 
-  h += '<div class="rv-sec" id="rvPointsSec-' + subj + '"><div class="rv-sec-h"><span class="rv-ico">📌</span><b>① 本单元知识点</b>'
+  h += '<div class="rv-sec" id="rvPointsSec-' + subj + '"><div class="rv-sec-h"><span class="rv-ico">📌</span><b>① 知识点梳理</b>'
     + '<button class="rv-jump" data-rv-act="jump" data-rv-sub="' + subj + '" data-rv-to="quiz">练题 ↓</button></div>'
     + rvPointsHtml(subj, ui.unit, rev) + '</div>';
 
   var pool = rvPool(subj, ui.unit, ui.lv);
   var doneInUnit = pool.filter(function(q){ return rev.done[rvQid(subj, q)]; }).length;
-  h += '<div class="rv-sec" id="rvQuizSec-' + subj + '"><div class="rv-sec-h sec-q"><span class="rv-ico">✏️</span><b>② 本单元题库</b>'
+  h += '<div class="rv-sec" id="rvQuizSec-' + subj + '"><div class="rv-sec-h sec-q"><span class="rv-ico">✏️</span><b>② 分层训练</b>'
     + '<small>已练 ' + doneInUnit + ' / ' + pool.length + ' 题</small>'
     + '<button class="rv-jump" data-rv-act="jump" data-rv-sub="' + subj + '" data-rv-to="points">知识点 ↑</button></div>';
   h += '<div class="rv-mini">' + [[0,'全部'],[1,'基础'],[2,'进阶'],[3,'挑战']].map(function(x){
@@ -1884,6 +1929,7 @@ function rvRenderMockPane(){
   var rev = rvRev(), m = rvUI.mock;
   if(!m.subj){
     var h = '<div class="page-head"><h2>期末模拟</h2><p>按校内期末卷难度组卷，三科各 30 题，即时判分、解析并自动收集错题；支持五年级上册 / 下册切换。</p></div>';
+    h += '<div class="rv-mockhead"><button data-rv-act="mock-exit">← 返回' + ({english:'英语期末复习', chinese:'语文期末复习', math:'数学期末复习'}[rvRuntime.mockFrom] || '闯关冒险') + '</button></div>';
     h += '<div class="rv-tipbar">当前学期：<b>' + rvTermName() + '</b>　·　可在页面顶部切换「上册 / 下册」，模拟卷与题库会同步切换。</div>';
     h += '<div class="rv-mockgrid">';
     [['chinese','📖 语文模拟','古诗默写 · 文学常识 · 语段阅读'],['math','📐 数学模拟','基础 18 · 进阶 8 · 挑战 4'],['english','🔤 英语模拟','词汇 · 语法 · 阅读 · 提升']].forEach(function(x){
@@ -1944,9 +1990,9 @@ function rvPaintHead(){
   var en = document.querySelector('#view-english .page-head p');
   var cn = document.querySelector('#view-cn .page-head p');
   var mt = document.querySelector('#view-math .page-head p');
-  if(en) en.textContent = '上海教育出版社《英语》五·四学制五年级' + term + '（2024 新版）。「期末复习」按单元学知识点与分层题库；「趣味练习」用于平时学习预习，按单元玩听音、配对、拼词与句型热身。';
-  if(cn) cn.textContent = '人教《语文》五·四学制五年级' + term + '。「期末复习」按单元学知识清单、古诗与题库；「趣味练习」用于平时学习预习，含词语认读、古诗补句与日积月累。';
-  if(mt) mt.textContent = '沪教版《数学》五·四学制五年级' + term + '。「期末复习」按单元学知识清单与分层题库；「趣味练习」用于平时学习预习，含要点打卡、口算热身与概念小问答。';
+  if(en) en.textContent = '上海教育出版社《英语》五·四学制五年级' + term + '（2024 新版）。「同步练习」跟着课堂进度：单元预习、背单词、练句型，再做单元测试；「期末复习」梳理全册知识点、按单元分层训练，并做期末模拟卷。';
+  if(cn) cn.textContent = '人教《语文》五·四学制五年级' + term + '。「同步练习」跟着课堂进度：单元预习、字词语句阅读与日积月累专项，再做单元测试；「期末复习」梳理全册知识点与古诗、按单元分层训练，并做期末模拟卷。';
+  if(mt) mt.textContent = '沪教版《数学》五·四学制五年级' + term + '。「同步练习」跟着课堂进度：单元预习、口算与逻辑训练，再做单元测试；「期末复习」梳理全册知识点、按单元分层训练，并做期末模拟卷。';
 }
 function rvRefresh(){
   rvEnsure();
@@ -1961,13 +2007,14 @@ function rvRefresh(){
   rvRenderPane('cn');
   rvRenderPane('math');
   rvRenderMockPane();
-  var mp = $('mathPane-preview'), mg = $('mathPane-games');
-  var mgOn = rvRuntime.mathFunTab === 'games';
-  if(mp) mp.style.display = mgOn ? 'none' : '';
-  if(mg) mg.style.display = mgOn ? '' : 'none';
+  var mp = $('mathPane-preview'), mg = $('mathPane-games'), mu = $('mathPane-ut');
+  var mftNow = rvRuntime.mathFunTab === 'games' ? 'games' : (rvRuntime.mathFunTab === 'ut' ? 'ut' : 'preview');
+  if(mp) mp.style.display = mftNow === 'preview' ? '' : 'none';
+  if(mg) mg.style.display = mftNow === 'games' ? '' : 'none';
+  if(mu) mu.style.display = mftNow === 'ut' ? '' : 'none';
   var mft = document.querySelectorAll('[data-pv-act="math-fun"]');
   for(var mi = 0; mi < mft.length; mi++){
-    mft[mi].classList.toggle('on', mft[mi].getAttribute('data-pv-mft') === (mgOn ? 'games' : 'preview'));
+    mft[mi].classList.toggle('on', mft[mi].getAttribute('data-pv-mft') === mftNow);
   }
   if(typeof pvRefresh === 'function') pvRefresh();
 }
@@ -1982,6 +2029,16 @@ function rvInit(){
     var term = b.getAttribute('data-rv-term');
     if(term){ rvSetTerm(term); return; }
     var act = b.getAttribute('data-rv-act'), rev = rvRev(), subj = b.getAttribute('data-rv-sub');
+    if(b.closest('.ut-pane')) return;
+    if(act === 'mock-go'){
+      var msub = b.getAttribute('data-rv-s');
+      rvRuntime.mockFrom = {en:'english', cn:'cn', math:'math'}[subj] || '';
+      rvUI.mock = msub ? {subj:msub, list:rvMockPool(msub), answers:{}, done:false, score:0, title:''} : {subj:'', list:[], answers:{}, done:false, score:0, title:''};
+      go('mock');
+      window.scrollTo({top:0, behavior:'smooth'});
+      return;
+    }
+    if(act === 'mock-exit'){ go(rvRuntime.mockFrom || 'adventure'); return; }
 
     if(act === 'say' || act === 'poem-say'){
       if(typeof speak === 'function') speak(b.getAttribute('data-rv-txt') || '', act === 'say' ? 'en-US' : 'zh-CN');
@@ -2520,10 +2577,10 @@ function pvRenderPane(subj){
   }).join('') + '</div>';
 
   h += '<div class="rv-sec" id="pvPointsSec-' + subj + '"><div class="rv-sec-h"><span class="rv-ico">📌</span><b>① 预习新知</b>'
-    + '<button class="rv-jump" data-pv-act="jump" data-pv-sub="' + subj + '" data-pv-to="quiz">去玩趣味题 ↓</button></div>'
+    + '<button class="rv-jump" data-pv-act="jump" data-pv-sub="' + subj + '" data-pv-to="quiz">去做预习题 ↓</button></div>'
     + pvPointsHtml(subj, ui.unit, rev) + '</div>';
 
-  h += '<div class="rv-sec" id="pvQuizSec-' + subj + '"><div class="rv-sec-h sec-q"><span class="rv-ico">🎮</span><b>② 趣味预习闯关</b>'
+  h += '<div class="rv-sec" id="pvQuizSec-' + subj + '"><div class="rv-sec-h sec-q"><span class="rv-ico">✏️</span><b>② 预习闯关</b>'
     + '<small>' + cards.length + ' 个互动题 · ' + (doneCnt) + ' 个已完成</small>'
     + '<button class="rv-jump" data-pv-act="shuffle" data-pv-sub="' + subj + '">🔄 换一组</button></div>'
     + '<div class="pv-cards">';
@@ -2569,7 +2626,8 @@ function pvInit(){
     if(!b) return;
     var act = b.getAttribute('data-pv-act');
     if(act === 'math-fun'){
-      rvRuntime.mathFunTab = b.getAttribute('data-pv-mft') === 'games' ? 'games' : 'preview';
+      var mft = b.getAttribute('data-pv-mft');
+      rvRuntime.mathFunTab = (mft === 'games' || mft === 'ut') ? mft : 'preview';
       rvRefresh();
       return;
     }
@@ -3055,7 +3113,7 @@ function go(key){
 }
 
 /* ================= 统一刷新入口 ================= */
-var HOOKS = ['renderHome','renderBoard','renderMap','renderEnglish','renderCn','renderMath','renderLogic','renderWrongBook','renderAdventure','paintSubtabs','rvRefresh'];
+var HOOKS = ['renderHome','renderBoard','renderMap','renderEnglish','renderCn','renderMath','renderLogic','renderWrongBook','renderAdventure','paintSubtabs','rvRefresh','utRefresh'];
 function refreshAll(){
   for(var i = 0; i < HOOKS.length; i++){
     var fn = window[HOOKS[i]];
@@ -4686,7 +4744,7 @@ var EN_UNITS = [
 ];
 
 /* ---- 英语专项：状态与工具 ---- */
-var enState = {tab:'review', unit:1, diff:0, onlyUnknown:false, quiz:null, uq:null, wbp:null};
+var enState = {tab:'preview', unit:1, diff:0, onlyUnknown:false, quiz:null, uq:null, wbp:null};
 /* ---- 错题本：统一三科工具（英语/数学/逻辑） ---- */
 var wbState = {filter:'all', mode:'due'};
 /* 科目推断：兼容旧数据（英语条目无 subj 字段） */
@@ -4872,6 +4930,8 @@ function renderEnTabs(){
   if(w) w.style.display = enState.tab === 'words' ? '' : 'none';
   if(s) s.style.display = enState.tab === 'sentences' ? '' : 'none';
   if(q) q.style.display = enState.tab === 'quiz' ? '' : 'none';
+  var ut = $('enPane-ut');
+  if(ut) ut.style.display = enState.tab === 'ut' ? '' : 'none';
 }
 function renderEnUnits(){
   var html = '';
@@ -5594,7 +5654,7 @@ var CN_CATS = {
     desc:'各单元习作的方法与要点，写作文之前先来这里充充电。'}
 };
 var CN_QUIZ_LEN = 10;
-var cnState = {tab:'review', diff:0, quiz:null, bound:false};
+var cnState = {tab:'preview', diff:0, quiz:null, bound:false};
 
 function cnStarsFor(correct){
   if(correct >= 9) return 3;
@@ -5908,8 +5968,11 @@ function renderCn(){
   for(var j=0;j<ft.length;j++) ft[j].classList.toggle('on', ft[j].getAttribute('data-tab') === cnState.tab);
   var pv = $('cnPane-preview'), gm = $('cnPane-games');
   if(pv) pv.style.display = cnState.tab === 'preview' ? '' : 'none';
-  if(gm) gm.style.display = cnState.tab === 'preview' ? 'none' : '';
-  if(!isRev && cnState.tab !== 'preview'){ renderCnTabs(); paintDiffStrip('cnDiffStrip', cnState.diff); renderCnBox(); }
+  var isUt = cnState.tab === 'ut';
+  if(gm) gm.style.display = (cnState.tab === 'preview' || isUt) ? 'none' : '';
+  var utp = $('cnPane-ut');
+  if(utp) utp.style.display = isUt ? '' : 'none';
+  if(!isRev && cnState.tab !== 'preview' && !isUt){ renderCnTabs(); paintDiffStrip('cnDiffStrip', cnState.diff); renderCnBox(); }
 }
 
 function initCn(){
@@ -5999,6 +6062,238 @@ function initCn(){
 /* ===== END: CN ===== */
 
 /* ===== END: ENGLISH ===== */
+
+/* ===== MODULE: 单元测试（同步练习 · 三科统一） ===== */
+var UT_LEN = 10;
+var utState = {en:null, cn:null, math:null};
+var utSel = {en:null, cn:null, math:null};
+var utDiff = {en:0, cn:0, math:0};
+var UT_NAMES = {en:'英语', cn:'语文', math:'数学'};
+function utRev(){
+  var r = rvRev();
+  if(!r.ut || typeof r.ut !== 'object') r.ut = {};
+  return r;
+}
+function utStarsFor(score, total){
+  if(!total) return 0;
+  var r = score / total;
+  return r >= 0.9 ? 3 : (r >= 0.7 ? 2 : (r >= 0.4 ? 1 : 0));
+}
+function utDiffName(d){ return d === 1 ? '基础' : (d === 3 ? '挑战' : '标准'); }
+function utGetUnit(subj){
+  var list = rvUnitList(subj);
+  if(!utSel[subj] || !list.some(function(x){ return String(x.u) === String(utSel[subj]); })) utSel[subj] = list[0].u;
+  return utSel[subj];
+}
+function utPick(subj, unit, diff){
+  var l1 = rvPool(subj, unit, 1), l2 = rvPool(subj, unit, 2), l3 = rvPool(subj, unit, 3), out = [];
+  var take = function(arr, n){ return shuffle(arr.slice()).slice(0, n); };
+  if(diff === 1) out = take(l1, UT_LEN);
+  else if(diff === 3) out = take(l2.concat(l3), UT_LEN);
+  else out = take(l1, 6).concat(take(l2, 3), take(l3, 1));
+  var seen = {};
+  out = out.filter(function(q){ var k = rvStem(q); if(seen[k]) return false; seen[k] = 1; return true; });
+  if(out.length < UT_LEN){
+    shuffle(rvPool(subj, unit, 0).slice()).forEach(function(q){
+      if(out.length >= UT_LEN) return;
+      var k = rvStem(q);
+      if(!seen[k]){ seen[k] = 1; out.push(q); }
+    });
+  }
+  return shuffle(out).slice(0, UT_LEN);
+}
+function utQid(subj, q){ return rvQid('ut_' + subj, q); }
+function utStart(subj, unit, diff){
+  utSel[subj] = unit; utDiff[subj] = diff || 0;
+  utState[subj] = {unit:unit, diff:diff || 0, list:utPick(subj, unit, diff || 0), answers:{}, idx:0, done:false, score:0};
+}
+function utRec(subj, u){
+  var r = utRev().ut[subj + '_' + u];
+  if(r) return r;
+  if(subj === 'en'){
+    var m = /^Unit (\d+)$/.exec(String(u));
+    if(m){ var old = (state.uqScores || {})[Number(m[1])]; if(old && (old.stars || old.best)) return {stars:old.stars || 0, best:old.best || 0, total:5}; }
+  }
+  return {stars:0, best:0, total:0};
+}
+function utCollectWrong(subj, q){
+  var opts = rvOpts(q), rt = rvRightText(q), ri = rvRightIndex(q);
+  var item = {
+    subj: subj, type: opts && ri >= 0 ? 'choice' : 'fill',
+    q: rvStem(q), sub: '单元测试·' + rvTermName() + '·' + rvUnitName(subj, utState[subj].unit),
+    opts: (opts && ri >= 0) ? opts.slice() : [], a: (opts && ri >= 0) ? ri : 0, ans: rt,
+    vis: [], tip: rvPlain(q.exp || ''), spk: '',
+    src: '单元测试·' + rvTermName(), unit: Number(q.u) || 0, stableKey: rvQid(subj, q)
+  };
+  try{ wbCollect(item); }catch(e){}
+}
+function utRecord(subj){
+  var t = utState[subj], rev = utRev(), key = subj + '_' + t.unit;
+  var stars = utStarsFor(t.score, t.list.length);
+  var prev = rev.ut[key] || {stars:0, best:0, total:0};
+  rev.ut[key] = {stars:Math.max(prev.stars || 0, stars), best:Math.max(prev.best || 0, t.score), total:t.list.length, ts:Date.now()};
+  if(subj === 'en'){
+    var m = /^Unit (\d+)$/.exec(String(t.unit));
+    if(m){
+      var uk = Number(m[1]);
+      if(!state.uqScores || typeof state.uqScores !== 'object') state.uqScores = {};
+      var old = state.uqScores[uk] || {stars:0, best:0};
+      state.uqScores[uk] = {stars:Math.max(old.stars || 0, stars), best:Math.max(old.best || 0, t.score), ts:Date.now()};
+    }
+  }
+  return stars;
+}
+function utStarsHtml(n, size){
+  var h = '';
+  for(var i = 1; i <= 3; i++){
+    var on = i <= n;
+    h += '<i class="' + (on ? '' : 'off') + '" style="display:inline-flex;color:' + (on ? '#E5A93A' : '#E2E7F0') + '">' + starIcon(size || 16, on) + '</i>';
+  }
+  return h;
+}
+function utDotsHtml(subj, t, withNow){
+  var h = '';
+  t.list.forEach(function(q, i){
+    var st = t.answers[utQid(subj, q)], cls = '';
+    if(st && st.checked) cls = st.ok ? 'ok' : 'bad';
+    else if(withNow && i === t.idx) cls = 'now';
+    h += '<i class="' + cls + '"></i>';
+  });
+  return '<div class="uq-dots" style="justify-content:center;margin:0 0 12px">' + h + '</div>';
+}
+function utRender(subj){
+  var box = $(subj === 'en' ? 'enPane-ut' : subj === 'cn' ? 'cnPane-ut' : 'mathPane-ut');
+  if(!box || !state) return;
+  var t = utState[subj], list = rvUnitList(subj), h = '';
+
+  /* ---- 进行中 ---- */
+  if(t && !t.done){
+    var q = t.list[t.idx], qid = utQid(subj, q), st = rvAnswerState(t, qid, q);
+    h += '<div class="rv-bar"><div><div class="rv-title">📝 单元测试 · ' + esc(rvUnitName(subj, t.unit)) + '</div>'
+      + '<div class="rv-sub">' + utDiffName(t.diff) + '难度 · 共 ' + t.list.length + ' 题 · 答错自动进错题本</div></div>'
+      + '<span class="pill">已答对 ' + t.score + ' 题</span></div>';
+    h += '<div class="rv-bar" style="margin-bottom:4px"><span class="chip blue">第 ' + (t.idx + 1) + ' / ' + t.list.length + ' 题</span>'
+      + '<button class="rv-jump" data-ut-act="back" data-ut-sub="' + subj + '">退出测试</button></div>';
+    h += utDotsHtml(subj, t, true);
+    h += '<div class="rv-sec">' + rvQuestionHtml(subj, q, t.idx, t, qid, null, false);
+    if(st.checked){
+      h += '<div class="rv-next"><button data-ut-act="next" data-ut-sub="' + subj + '">'
+        + (t.idx + 1 >= t.list.length ? '查看成绩 →' : '下一题 →') + '</button></div>';
+    }
+    h += '</div>';
+    box.innerHTML = h;
+    rvBindInputs(box, t);
+    return;
+  }
+
+  /* ---- 成绩页 ---- */
+  if(t && t.done){
+    var stars = utStarsFor(t.score, t.list.length), total = t.list.length;
+    var msg = stars === 3 ? '太棒了，全部掌握！'
+      : (stars === 2 ? '很不错！把错题弄懂就更棒了。' : (stars === 1 ? '继续加油，看看解析再测一次吧！' : '别灰心，错题已收进错题本，复习后再来！'));
+    h += '<div class="rv-bar"><div><div class="rv-title">📝 单元测试成绩 · ' + esc(rvUnitName(subj, t.unit)) + '</div>'
+      + '<div class="rv-sub">' + utDiffName(t.diff) + '难度 · 共 ' + total + ' 题</div></div></div>';
+    h += '<div class="rv-summary"><div style="display:flex;justify-content:center;gap:4px;margin-bottom:6px;color:#E5A93A">' + utStarsHtml(stars, 26) + '</div>'
+      + '<b>' + Math.round(t.score / total * 100) + ' 分</b><span>答对 ' + t.score + ' / ' + total + ' 题 · ' + msg + '</span></div>';
+    h += utDotsHtml(subj, t, false);
+    var wrongs = [];
+    t.list.forEach(function(q2, i){
+      var s2 = t.answers[utQid(subj, q2)];
+      if(s2 && s2.ok) return;
+      wrongs.push('<div class="rv-note"><b>第 ' + (i + 1) + ' 题</b> · ' + rvRich(rvStem(q2))
+        + '<br><span style="color:var(--green-d)">✓ ' + esc(rvRightText(q2) || rvKeys(q2).join(' / ')) + '</span>'
+        + (q2.exp ? '<br>' + rvRich(q2.exp) : '') + '</div>');
+    });
+    if(wrongs.length) h += '<div class="rv-subhead">错题回顾 · ' + wrongs.length + ' 题（已收进错题本）</div>' + wrongs.join('');
+    else h += '<div class="rv-note" style="color:var(--green-d)">🎉 全部答对，没有错题！</div>';
+    h += '<div class="rv-next" style="gap:8px"><button data-ut-act="redo" data-ut-sub="' + subj + '">再测一次</button>'
+      + '<button data-ut-act="back" data-ut-sub="' + subj + '">返回成绩单</button></div>';
+    box.innerHTML = h;
+    return;
+  }
+
+  /* ---- 成绩单 + 开始 ---- */
+  var unit = utGetUnit(subj), diff = utDiff[subj] || 0, passed = 0, gotStars = 0;
+  list.forEach(function(x){ var r = utRec(subj, x.u); if(r.stars > 0) passed++; gotStars += r.stars; });
+  h += '<div class="rv-bar"><div><div class="rv-title">📝 单元测试 · ' + UT_NAMES[subj] + '（' + rvTermName() + '）</div>'
+    + '<div class="rv-sub">每单元一套 ' + UT_LEN + ' 题，本单元词汇 / 知识点 / 题型混合出题 · 答错自动进错题本</div></div>'
+    + '<span class="pill">已通过 ' + passed + ' / ' + list.length + ' 单元 · ★ ' + gotStars + '</span></div>';
+  h += '<div class="rv-chips">' + list.map(function(x){
+    var r = utRec(subj, x.u);
+    return '<button class="rv-chip' + (String(x.u) === String(unit) ? ' on' : '') + '" data-ut-act="unit" data-ut-sub="' + subj
+      + '" data-ut-u="' + esc(x.u) + '">' + (r.stars ? '★' : '') + esc(x.short) + '</button>';
+  }).join('') + '</div>';
+  h += '<div class="card"><div class="row-between" style="margin-bottom:12px">'
+    + '<div class="sec-title" style="margin:0"><div class="ttl"><span class="dot" style="background:#6C9BD2"></span>我的成绩单</div></div>'
+    + '<span class="chip pink">合计 ' + gotStars + ' / ' + (list.length * 3) + ' 星</span></div>'
+    + '<div class="uq-score-grid">' + list.map(function(x){
+      var r = utRec(subj, x.u);
+      return '<div class="uq-score-cell' + (String(x.u) === String(unit) ? ' on' : '') + '" data-ut-act="unit" data-ut-sub="' + subj + '" data-ut-u="' + esc(x.u) + '">'
+        + '<div class="qcu">' + esc(x.short) + '</div><div class="qcs">' + utStarsHtml(r.stars, 16) + '</div>'
+        + '<div class="qcb">' + (r.total ? ('最好 ' + r.best + ' / ' + r.total) : '未测试') + '</div></div>';
+    }).join('') + '</div></div>';
+  var poolN = utPick(subj, unit, diff).length, bankN = rvPool(subj, unit, 0).length;
+  var diffTip = diff === 1 ? '基础：全部选自本单元基础题，适合刚学完时自测。'
+    : (diff === 3 ? '挑战：以进阶 + 挑战题为主，适合学得扎实时冲一冲。' : '标准：基础 6 题 + 进阶 3 题 + 挑战 1 题，贴近校内单元卷。');
+  h += '<div class="card"><div class="row-between" style="margin-bottom:10px">'
+    + '<div class="sec-title" style="margin:0"><div class="ttl"><span class="dot" style="background:#2FC5B5"></span>开始测试</div></div>'
+    + '<span class="chip teal">' + esc(rvUnitName(subj, unit)) + '</span></div>'
+    + '<div class="rv-mini" style="margin-bottom:12px">' + [[1,'基础'],[0,'标准'],[3,'挑战']].map(function(x){
+      return '<button class="' + (diff === x[0] ? 'on' : '') + '" data-ut-act="diff" data-ut-sub="' + subj + '" data-ut-d="' + x[0] + '">' + x[1] + '</button>';
+    }).join('') + '</div>'
+    + '<p class="hint" style="margin:0 0 12px">' + diffTip + '本题库共 ' + bankN + ' 题，每次抽 ' + poolN + ' 题。</p>'
+    + '<button class="btn btn-primary" style="width:100%" data-ut-act="start" data-ut-sub="' + subj + '">开始测试（' + poolN + ' 题）</button></div>';
+  box.innerHTML = h;
+}
+function utRefresh(){
+  if(!state) return;
+  if(currentView === 'english') utRender('en');
+  else if(currentView === 'cn') utRender('cn');
+  else if(currentView === 'math') utRender('math');
+}
+function utInit(){
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-ut-act],[data-rv-act]');
+    if(!b) return;
+    var pane = b.closest('.ut-pane');
+    if(!pane) return;
+    var subj = pane.getAttribute('data-ut-sub') || 'en';
+    var act = b.getAttribute('data-ut-act') || b.getAttribute('data-rv-act');
+    var t = utState[subj];
+    if(act === 'unit'){ utSel[subj] = b.getAttribute('data-ut-u'); utState[subj] = null; utRender(subj); return; }
+    if(act === 'diff'){ utDiff[subj] = Number(b.getAttribute('data-ut-d')) || 0; utRender(subj); return; }
+    if(act === 'start'){ utStart(subj, utGetUnit(subj), utDiff[subj]); utRender(subj); window.scrollTo({top:0, behavior:'smooth'}); return; }
+    if(act === 'back'){ utState[subj] = null; utRender(subj); return; }
+    if(act === 'redo'){ if(t) utStart(subj, t.unit, t.diff); utRender(subj); window.scrollTo({top:0, behavior:'smooth'}); return; }
+    if(!t || t.done) return;
+    var q = t.list[t.idx], qid = utQid(subj, q), st = rvAnswerState(t, qid, q), rev = rvRev();
+    if(act === 'pick'){ st.pick = Number(b.getAttribute('data-rv-i')); utRender(subj); return; }
+    if(act === 'reset'){
+      t.answers[qid] = {pick:-1, inputs:rvKeys(q).map(function(){ return ''; }), checked:false, ok:false};
+      utRender(subj); return;
+    }
+    if(act === 'submit'){
+      st.checked = true; st.ok = rvCheckAnswer(q, st);
+      if(st.ok){ t.score++; rev.done[rvQid(subj, q)] = {ok:true, ts:Date.now()}; }
+      else utCollectWrong(subj, q);
+      if(subj === 'math' && /^\d+$/.test(String(t.unit))) kmBump('mathUnit', Number(t.unit), st.ok);
+      save(); utRender(subj); return;
+    }
+    if(act === 'next'){
+      if(!st.checked) return;
+      if(t.idx + 1 >= t.list.length){
+        t.done = true;
+        var stars = utRecord(subj);
+        if(stars > 0){ addStars(stars, true); beep('ok'); }
+        toast('单元测试完成：' + t.score + ' / ' + t.list.length + ' 题，获得 ' + stars + ' 星', stars >= 2 ? 'green' : 'blue');
+        save(); renderStars();
+      }else t.idx++;
+      utRender(subj);
+      window.scrollTo({top:0, behavior:'smooth'});
+      return;
+    }
+  });
+}
 
 /* ================= 错题本（全科） ================= */
 function wbFiltered(){
@@ -6726,6 +7021,7 @@ function boot(){
   if(typeof initAdventure === 'function') initAdventure();
   if(typeof initBoard === 'function') initBoard();
   if(typeof initMap === 'function') initMap();
+  if(typeof utInit === 'function') utInit();
   if(typeof initEgg === 'function') initEgg();
   go('home');
   if(!STORE_OK){
