@@ -830,6 +830,9 @@ input,select{font-family:inherit}
 .term-switch{display:inline-flex;background:#F1F5FB;border-radius:13px;padding:3px;gap:2px;box-shadow:var(--shadow-sm)}
 .term-switch button{min-height:30px;padding:0 12px;border:none;border-radius:10px;background:transparent;color:var(--ink2);font-weight:800;font-size:12px;cursor:pointer;transition:.18s}
 .term-switch button.on{background:#fff;color:var(--blue-d);box-shadow:0 2px 8px rgba(80,105,145,.12)}
+.side-term{margin:12px 4px 0}
+.side-term .term-switch{display:flex}
+.side-term .term-switch button{flex:1;min-height:36px;font-size:12.5px}
 .rv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
 .rv-bar .rv-title{font-size:14px;font-weight:800;color:var(--ink)}
 .rv-bar .rv-sub{font-size:12px;color:var(--muted);font-weight:700}
@@ -1027,6 +1030,9 @@ input,select{font-family:inherit}
       </div>
     </div>
     <div class="nav" id="navList"></div>
+    <div class="side-term">
+      <div class="term-switch"><button data-rv-term="1" class="on">五年级上册</button><button data-rv-term="2">五年级下册</button></div>
+    </div>
     <div class="side-foot">
       <div class="star-card">
         <span id="sideStarIcon"></span>
@@ -2824,65 +2830,68 @@ function defaultState(){
     kmStats: {mathUnit:{}, logicType:{}},
     wrongBook: [],
     term: '1',
-    review: {t1:{words:{},done:{},mock:{},poems:{}}, t2:{words:{},done:{},mock:{},poems:{}}}
+    review: {t1:{words:{},done:{},mock:{},poems:{},ut:{},preview:{done:{},read:{}}}, t2:{words:{},done:{},mock:{},poems:{},ut:{},preview:{done:{},read:{}}}}
   };
 }
-function loadState(){
+/* 状态归一化：读档与导入备份共用同一套字段恢复逻辑，避免两处不一致丢数据 */
+function normalizeState(p){
   var d = defaultState();
+  if(p && typeof p === 'object'){
+    d.stars = Number(p.stars) || 0;
+    d.levels = (p.levels && typeof p.levels === 'object') ? p.levels : {};
+    d.badges = Array.isArray(p.badges) ? p.badges : [];
+    d.stats = Object.assign(d.stats, p.stats || {});
+    d.daily = Object.assign(d.daily, p.daily || {});
+    d.streak = Object.assign(d.streak, p.streak || {});
+    d.checkins = Array.isArray(p.checkins) ? p.checkins : [];
+    d.redeems = Array.isArray(p.redeems) ? p.redeems : [];
+    if(p.signin && typeof p.signin === 'object'){
+      d.signin.last = p.signin.last || '';
+      d.signin.claimed = Array.isArray(p.signin.claimed) ? p.signin.claimed : [];
+    }
+    if(p.lucky && typeof p.lucky === 'object'){
+      d.lucky.date = p.lucky.date || '';
+      d.lucky.count = Number(p.lucky.count) || 0;
+    }
+    d.luckyLogs = Array.isArray(p.luckyLogs) ? p.luckyLogs : [];
+    d.luckyResult = (p.luckyResult && typeof p.luckyResult === 'object') ? p.luckyResult : null;
+    d.words = Array.isArray(p.words) ? p.words : [];
+    d.enLearned = (p.enLearned && typeof p.enLearned === 'object') ? p.enLearned : {};
+    d.enQuiz = Object.assign(d.enQuiz, p.enQuiz || {});
+    d.uqScores = (p.uqScores && typeof p.uqScores === 'object') ? p.uqScores : {};
+    d.cnScores = (p.cnScores && typeof p.cnScores === 'object') ? p.cnScores : {};
+    d.kmStats = {mathUnit:{}, logicType:{}};
+    if(p.kmStats && typeof p.kmStats === 'object'){
+      if(p.kmStats.mathUnit && typeof p.kmStats.mathUnit === 'object') d.kmStats.mathUnit = p.kmStats.mathUnit;
+      if(p.kmStats.logicType && typeof p.kmStats.logicType === 'object') d.kmStats.logicType = p.kmStats.logicType;
+    }
+    d.wrongBook = Array.isArray(p.wrongBook) ? p.wrongBook : [];
+    d.term = (p.term === '2') ? '2' : '1';
+    ['t1','t2'].forEach(function(t){
+      var r = p.review && p.review[t];
+      if(r && typeof r === 'object'){
+        d.review[t] = {
+          words: (r.words && typeof r.words === 'object') ? r.words : {},
+          done: (r.done && typeof r.done === 'object') ? r.done : {},
+          mock: (r.mock && typeof r.mock === 'object') ? r.mock : {},
+          poems: (r.poems && typeof r.poems === 'object') ? r.poems : {},
+          ut: (r.ut && typeof r.ut === 'object') ? r.ut : {},
+          preview: {
+            done: (r.preview && r.preview.done && typeof r.preview.done === 'object') ? r.preview.done : {},
+            read: (r.preview && r.preview.read && typeof r.preview.read === 'object') ? r.preview.read : {}
+          }
+        };
+      }
+    });
+  }
+  return d;
+}
+function loadState(){
   try{
     var raw = rawGet(LS_KEY);
-    if(raw){
-      var p = JSON.parse(raw);
-      if(p && typeof p === 'object'){
-        d.stars = Number(p.stars) || 0;
-        d.levels = (p.levels && typeof p.levels === 'object') ? p.levels : {};
-        d.badges = Array.isArray(p.badges) ? p.badges : [];
-        d.stats = Object.assign(d.stats, p.stats || {});
-        d.daily = Object.assign(d.daily, p.daily || {});
-        d.streak = Object.assign(d.streak, p.streak || {});
-        d.checkins = Array.isArray(p.checkins) ? p.checkins : [];
-        d.redeems = Array.isArray(p.redeems) ? p.redeems : [];
-        if(p.signin && typeof p.signin === 'object'){
-          d.signin.last = p.signin.last || '';
-          d.signin.claimed = Array.isArray(p.signin.claimed) ? p.signin.claimed : [];
-        }
-        if(p.lucky && typeof p.lucky === 'object'){
-          d.lucky.date = p.lucky.date || '';
-          d.lucky.count = Number(p.lucky.count) || 0;
-        }
-        d.luckyLogs = Array.isArray(p.luckyLogs) ? p.luckyLogs : [];
-        d.luckyResult = (p.luckyResult && typeof p.luckyResult === 'object') ? p.luckyResult : null;
-        d.words = Array.isArray(p.words) ? p.words : [];
-        d.enLearned = (p.enLearned && typeof p.enLearned === 'object') ? p.enLearned : {};
-        d.enQuiz = Object.assign(d.enQuiz, p.enQuiz || {});
-        d.uqScores = (p.uqScores && typeof p.uqScores === 'object') ? p.uqScores : {};
-        d.cnScores = (p.cnScores && typeof p.cnScores === 'object') ? p.cnScores : {};
-        d.kmStats = {mathUnit:{}, logicType:{}};
-        if(p.kmStats && typeof p.kmStats === 'object'){
-          if(p.kmStats.mathUnit && typeof p.kmStats.mathUnit === 'object') d.kmStats.mathUnit = p.kmStats.mathUnit;
-          if(p.kmStats.logicType && typeof p.kmStats.logicType === 'object') d.kmStats.logicType = p.kmStats.logicType;
-        }
-        d.wrongBook = Array.isArray(p.wrongBook) ? p.wrongBook : [];
-        d.term = (p.term === '2') ? '2' : '1';
-        ['t1','t2'].forEach(function(t){
-          var r = p.review && p.review[t];
-          if(r && typeof r === 'object'){
-            d.review[t] = {
-              words: (r.words && typeof r.words === 'object') ? r.words : {},
-              done: (r.done && typeof r.done === 'object') ? r.done : {},
-              mock: (r.mock && typeof r.mock === 'object') ? r.mock : {},
-              poems: (r.poems && typeof r.poems === 'object') ? r.poems : {},
-              preview: {
-                done: (r.preview && r.preview.done && typeof r.preview.done === 'object') ? r.preview.done : {},
-                read: (r.preview && r.preview.read && typeof r.preview.read === 'object') ? r.preview.read : {}
-              }
-            };
-          }
-        });
-      }
-    }
+    if(raw) return normalizeState(JSON.parse(raw));
   }catch(e){ console.warn('读取本地数据失败', e); }
-  return d;
+  return defaultState();
 }
 var saveTimer = null;
 function save(now){
@@ -3215,15 +3224,8 @@ function bindBackup(){
         var obj = JSON.parse(String(reader.result));
         var s = obj && obj.state ? obj.state : obj;
         if(!s || typeof s !== 'object' || s.stars == null) throw new Error('格式不对');
-        var d = defaultState();
-        d.stars = Number(s.stars) || 0;
-        d.levels = s.levels || {};
-        d.badges = Array.isArray(s.badges) ? s.badges : [];
-        d.stats = Object.assign(d.stats, s.stats || {});
-        d.daily = Object.assign(d.daily, s.daily || {});
-        d.streak = Object.assign(d.streak, s.streak || {});
-        d.words = Array.isArray(s.words) ? s.words : [];
-        state = d;
+        /* 与读档共用归一化：错题本、复习/单元测试进度、已学单词、打卡、兑换、学期等全部恢复 */
+        state = normalizeState(s);
         save(true);
         ensureToday();
         refreshAll();
