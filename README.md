@@ -4,6 +4,7 @@
 
 ## 在线访问
 
+- 正式地址：<https://cc.hikid.org>（GitHub Pages，绑定域名见仓库根目录 `CNAME` 文件）
 - 原始部署地址：<https://chenchen-study-68018.app.workbuddy.host/?sharecode=P45ADGRWM2>
 - 本仓库为该站点的完整源码备份（单文件 `index.html`，约 1 MB，含全部题库与逻辑）。
 
