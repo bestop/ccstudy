@@ -66,8 +66,6 @@ input,select{font-family:inherit}
 .nav-item.active{color:#fff;box-shadow:var(--shadow-sm)}
 .nav-item.active svg{opacity:1}
 .nav-item[data-key="home"].active{background:linear-gradient(135deg,#8FB8E4,#6C9BD2)}
-.nav-item[data-key="words"].active{background:linear-gradient(135deg,#A6BCE0,#7BAEE0)}
-.nav-item[data-key="poems"].active{background:linear-gradient(135deg,#5EDD9C,#43D08A)}
 .nav-item[data-key="math"].active{background:linear-gradient(135deg,#F2C068,#E5A93A)}
 .nav-item[data-key="logic"].active{background:linear-gradient(135deg,#A6B6D9,#8496BE)}
 .nav-item[data-key="adventure"].active{background:linear-gradient(135deg,#8FB8E4,#8496BE)}
@@ -190,41 +188,6 @@ input,select{font-family:inherit}
 .stat:nth-child(2) b{color:#9A7018}
 .stat:nth-child(3) b{color:#3E6FA8}
 .stat:nth-child(4) b{color:#5A7099}
-
-/* ============ 单词乐园 ============ */
-.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
-.word-card{
-  position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:16px 8px 13px;border-radius:18px;border:2px solid var(--line);background:#fff;
-  cursor:pointer;transition:transform .16s,box-shadow .18s,border-color .18s;overflow:hidden
-}
-.word-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(140,110,180,.14);border-color:#DCEBF8}
-.word-card:active{transform:scale(.97)}
-.word-card.on{border-color:#C3DDF2;background:linear-gradient(180deg,#FBFAF6,#fff)}
-.word-letter{
-  font-size:30px;font-weight:900;line-height:1;letter-spacing:-1px;
-  background:linear-gradient(160deg,#96C0E8,#8B9CC4);-webkit-background-clip:text;background-clip:text;color:transparent
-}
-.word-en{font-size:15.5px;font-weight:800;margin-top:3px}
-.word-ph{font-size:11px;color:var(--muted);letter-spacing:.2px}
-.word-cn{font-size:12px;color:var(--ink2);margin-top:3px}
-.word-unit{font-size:9.5px;color:#9B8FB8;background:#F4F0FB;border-radius:8px;padding:1px 6px;margin-top:5px;white-space:nowrap}
-.word-card .spk{position:absolute;right:8px;top:8px;width:14px;height:14px;color:#D9D2E8}
-.word-card.on .spk{color:var(--pink)}
-
-.pair-board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.pair-col{display:flex;flex-direction:column;gap:9px}
-.pair-btn{
-  min-height:50px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;
-  font-size:14px;font-weight:700;color:var(--ink);padding:6px 10px;transition:all .16s;display:flex;align-items:center;justify-content:center;gap:6px
-}
-.pair-btn.en{background:#F7FBFF;border-color:#E6F2FC}
-.pair-btn.cn{background:#FFFAF7;border-color:#FBEADF}
-.pair-btn:active{transform:scale(.97)}
-.pair-btn.sel{border-color:#8B9CC4;box-shadow:0 0 0 3px #EEF1F8;background:#fff}
-.pair-btn.ok{border-color:#8FE7B8;background:#F1FCF6;color:#1E9E64;pointer-events:none;opacity:.75}
-.pair-btn.bad{border-color:#EFA7B4;background:#FDEFF1;animation:shake .34s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
 /* ============ 英语专项 ============ */
 .en-tabs{display:flex;gap:8px;background:#F4F1EA;border-radius:15px;padding:5px;margin-bottom:16px}
@@ -410,28 +373,6 @@ input,select{font-family:inherit}
 .wb-empty svg{width:52px;height:52px;color:#E3DDF0;margin-bottom:10px}
 .wb-empty .t{font-size:15px;font-weight:800;color:var(--ink2);margin-bottom:6px}
 .wb-empty .d{font-size:12.5px;line-height:1.6}
-
-/* ============ 古诗花园 ============ */
-.poem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.poem{
-  background:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow-sm);border:1px solid #fff;
-  position:relative;transition:box-shadow .2s
-}
-.poem:hover{box-shadow:var(--shadow)}
-.poem-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
-.poem-head h3{margin:0;font-size:17px;letter-spacing:1px}
-.poem-head p{margin:4px 0 0;font-size:11.5px;color:var(--muted)}
-.poem-body{display:grid;gap:7px;padding:10px 0 2px;cursor:pointer}
-.pl{text-align:center}
-.pl .py{display:block;font-size:11px;color:#B9B2CC;letter-spacing:.6px;line-height:1.5}
-.pl .tx{display:block;font-size:16px;letter-spacing:3px;line-height:1.7;color:#445063}
-.poem .play{
-  width:44px;height:44px;flex:0 0 44px;border-radius:12px;border:none;cursor:pointer;
-  background:var(--green-l);color:var(--green-d);display:grid;place-items:center
-}
-.poem .play svg{width:18px;height:18px}
-.poem.read{border-color:#CFF3E1}
-.poem-foot{margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
 
 /* ============ 数学王国 ============ */
 .math-stage{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px 0}
@@ -1120,7 +1061,7 @@ input,select{font-family:inherit}
           <h1>辰辰学习天地</h1>
           <p class="hero-sub" id="heroSub">上海五四制五年级 · 同步最新教材 · 每天进步一点点</p>
           <div class="hero-tags">
-            <i>上教社《英语》五上(2024)</i><i>按单元背单词</i><i>句型专项</i><i>古诗·数学·闯关</i>
+            <i>上教社《英语》五上(2024)</i><i>按单元背单词</i><i>句型专项</i><i>数学·闯关</i>
           </div>
         </div>
         <div class="hero-right">
@@ -1137,7 +1078,7 @@ input,select{font-family:inherit}
       <div class="card" style="margin-top:16px">
         <div class="sec-title"><div class="ttl"><span class="dot" style="background:#6C9BD2"></span>同步教材说明</div></div>
         <div class="fbox" style="line-height:1.9">
-          <b>语文</b>：统编版（人教社）五四制语文五年级上册，古诗花园收录课本课文古诗 6 首 + 日积月累 4 首<br>
+          <b>语文</b>：统编版（人教社）五四制语文五年级上册，字词、语句、阅读、日积月累、作文五大专项<br>
           <b>数学</b>：上海教育出版社（沪教版）五四制数学，五年级上册 / 下册（小数乘除、因数与倍数、面积、正负数、简易方程、体积、可能性）<br>
           <b>英语</b>：上海教育出版社《英语》义务教育教科书（五·四学制）五年级上册（2024 新版），10 个主题单元核心词汇与句型：社团、传统游戏、神奇植物、动物、看医生、挑战、科学家、发明、电脑、环保。可在「英语专项」按单元背单词、练句型，单元小测支持基础/进阶/挑战三档难度。
         </div>
@@ -1155,44 +1096,6 @@ input,select{font-family:inherit}
           <button class="btn btn-ghost btn-sm" id="btnReset" style="color:#B25B78">清空记录</button>
         </div>
       </div>
-    </section>
-
-    <!-- 单词乐园 -->
-    <section class="view" id="view-words">
-      <div class="subtabs"><button class="subtab" data-sub="english">英语专项</button><button class="subtab on" data-sub="words">单词乐园</button></div>
-      <div class="page-head">
-        <h2>单词乐园</h2>
-        <p>上海教育出版社《英语》五·四学制五年级上册（2024 新版）核心词汇，按 A–Z 排好，卡片上标了单元出处。点一下卡片就能听到发音；下面的配对游戏，考考你有没有记住中文意思。</p>
-      </div>
-      <div class="card">
-        <div class="row-between" style="margin-bottom:14px">
-          <div class="sec-title" style="margin:0"><div class="ttl"><span class="dot" style="background:#6C9BD2"></span>A–Z 单词卡</div></div>
-          <span class="chip blue" id="wordProgress">0 / 26</span>
-        </div>
-        <div class="word-grid" id="wordGrid"></div>
-      </div>
-      <div class="card">
-        <div class="row-between" style="margin-bottom:4px">
-          <div class="sec-title" style="margin:0"><div class="ttl"><span class="dot" style="background:#8B9CC4"></span>中英配对</div></div>
-          <span class="chip purple" id="pairScore">0 对</span>
-        </div>
-        <p class="hint">先点左边的英文单词，再点右边对应的中文意思。配对成功就变绿啦。</p>
-        <div class="pair-board" id="pairBoard"></div>
-        <div class="row-between" style="margin-top:14px">
-          <span class="hint" id="pairMsg">加油，找出 5 组配对</span>
-          <button class="btn btn-ghost btn-sm" id="pairNew">换一组</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 古诗花园 -->
-    <section class="view" id="view-poems">
-      <div class="subtabs"><button class="subtab" data-sub="cn">语文天地</button><button class="subtab on" data-sub="poems">古诗花园</button></div>
-      <div class="page-head">
-        <h2>古诗花园</h2>
-        <p>统编版（五四制）语文五年级上册古诗 10 首：课文 6 首 + 语文园地「日积月累」4 首，拼音标注好了。点诗卡听自然朗读，再自己大声读一遍，记得更牢。</p>
-      </div>
-      <div class="poem-grid" id="poemGrid"></div>
     </section>
 
     <!-- 数学王国 -->
@@ -1274,7 +1177,7 @@ input,select{font-family:inherit}
       <div class="card">
         <div class="row-between" style="margin-bottom:10px">
           <div class="sec-title" style="margin:0"><div class="ttl"><span class="dot" style="background:#E5A93A"></span>成就徽章</div></div>
-          <span class="chip yellow" id="badgeCount">0 / 8</span>
+          <span class="chip yellow" id="badgeCount">0 / 5</span>
         </div>
         <div class="badge-wall" id="badgeWall"></div>
       </div>
@@ -1282,10 +1185,9 @@ input,select{font-family:inherit}
 
     <!-- 英语专项 -->
     <section class="view" id="view-english">
-      <div class="subtabs"><button class="subtab on" data-sub="english">英语专项</button><button class="subtab" data-sub="words">单词乐园</button></div>
       <div class="page-head">
         <h2>英语专项</h2>
-        <p>上海教育出版社《英语》五·四学制五年级上册（2024 新版）10 个主题单元。按单元背单词、练句型，点卡片就能听发音，学会了就打个勾；顶部可切换到「单词乐园」的 A–Z 单词卡和配对游戏。</p>
+        <p>上海教育出版社《英语》五·四学制五年级上册（2024 新版）10 个主题单元。按单元背单词、练句型，点卡片就能听发音，学会了就打个勾。</p>
       </div>
       <div class="en-tabs" id="enTabs">
         <button class="en-tab on" data-tab="review">📚 期末复习</button>
@@ -1373,10 +1275,9 @@ input,select{font-family:inherit}
 
     <!-- 语文天地（人教五四制五年级上册） -->
     <section class="view" id="view-cn">
-      <div class="subtabs"><button class="subtab on" data-sub="cn">语文天地</button><button class="subtab" data-sub="poems">古诗花园</button></div>
       <div class="page-head">
         <h2>语文天地</h2>
-        <p>人教《语文》五·四学制五年级上册（部编版）专项练习：字词、语句、阅读、日积月累、作文五大类，答错的题会自动收进错题本；顶部可切换到「古诗花园」，课本 10 首古诗都能听朗读。</p>
+        <p>人教《语文》五·四学制五年级上册（部编版）专项练习：字词、语句、阅读、日积月累、作文五大类，答错的题会自动收进错题本。</p>
       </div>
       <div class="en-tabs" id="cnTabs">
         <button class="en-tab on" data-tab="review">📚 期末复习</button>
@@ -1483,7 +1384,7 @@ input,select{font-family:inherit}
           <div class="km-ring-box" id="kmRing"></div>
           <div class="km-stats" id="kmStats"></div>
         </div>
-        <p class="hint" style="margin:14px 0 0">掌握度 = 学过的单词与单元小测（英语）· 专项小测星级（语文）· 分单元答题正确率（数学、逻辑）· 朗读篇数（古诗），数据来自你每天的真实练习。</p>
+        <p class="hint" style="margin:14px 0 0">掌握度 = 学过的单词与单元小测（英语）· 专项小测星级（语文）· 分单元答题正确率（数学、逻辑），数据来自你每天的真实练习。</p>
       </div>
       <div class="km-tabs" id="kmTabs">
         <button class="km-tab on" data-f="all">全部</button>
@@ -1491,8 +1392,7 @@ input,select{font-family:inherit}
         <button class="km-tab" data-f="cn">语文</button>
         <button class="km-tab" data-f="math">数学</button>
         <button class="km-tab" data-f="logic">逻辑</button>
-        <button class="km-tab" data-f="poem">古诗</button>
-      </div>
+              </div>
       <div id="kmGrid"></div>
       <div class="card" style="margin-top:16px">
         <div class="sec-title"><div class="ttl"><span class="dot" style="background:#E5A93A"></span>学习小贴士</div></div>
@@ -2085,7 +1985,6 @@ function rvInit(){
 
     if(act === 'say' || act === 'poem-say'){
       if(typeof speak === 'function') speak(b.getAttribute('data-rv-txt') || '', act === 'say' ? 'en-US' : 'zh-CN');
-      else if(typeof speakPoemNatural === 'function') speakPoemNatural();
       return;
     }
     if(act === 'unit' || act === 'next' || act === 'lv'){
@@ -3090,9 +2989,6 @@ function badgeName(id){
 function checkBadges(){
   var s = state.stats;
   var rules = [
-    ['word20', function(){ return s.pairs >= 20; }],
-    ['speak15', function(){ return s.speaks >= 15; }],
-    ['poem8', function(){ return (s.poems || []).length >= 10; }],
     ['math50', function(){ return s.mathCorrect >= 50; }],
     ['logic20', function(){ return s.logicCorrect >= 20; }],
     ['star100', function(){ return state.stars >= 100; }],
@@ -3140,7 +3036,7 @@ function initSubtabs(){
     });
   }
 }
-var SUB_PARENT = { words:'english', poems:'cn', logic:'math', mock:'adventure' };
+var SUB_PARENT = { logic:'math', mock:'adventure' };
 function go(key){
   if(!key) return;
   currentView = key;
@@ -3159,7 +3055,7 @@ function go(key){
 }
 
 /* ================= 统一刷新入口 ================= */
-var HOOKS = ['renderHome','renderBoard','renderMap','renderWords','renderEnglish','renderPoems','renderCn','renderMath','renderLogic','renderWrongBook','renderAdventure','paintSubtabs','rvRefresh'];
+var HOOKS = ['renderHome','renderBoard','renderMap','renderEnglish','renderCn','renderMath','renderLogic','renderWrongBook','renderAdventure','paintSubtabs','rvRefresh'];
 function refreshAll(){
   for(var i = 0; i < HOOKS.length; i++){
     var fn = window[HOOKS[i]];
@@ -3170,8 +3066,6 @@ function refreshAll(){
 
 /* ================= 首页 ================= */
 var DAILY_GOALS = [
-  {key:'words', target:5, title:'点亮 5 个英语单词', desc:'点单词卡听发音，每点一个算一次', view:'words', color:'#6C9BD2', bg:'#E8F1FB', icon:'book'},
-  {key:'poems', target:1, title:'朗读 1 首古诗', desc:'点开古诗卡，跟着拼音读一遍', view:'poems', color:'#43D08A', bg:'#E1F9EC', icon:'flower'},
   {key:'math', target:10, title:'做完 10 道口算', desc:'小数和整数的四则运算随机出题', view:'math', color:'#E5A93A', bg:'#FFF3DC', icon:'calc'},
   {key:'levels', target:1, title:'闯 1 关冒险', desc:'综合题闯关，赢星星和徽章', view:'adventure', color:'#8B9CC4', bg:'#EEF1F8', icon:'flag'}
 ];
@@ -3209,8 +3103,7 @@ function renderHome(){
     stats.innerHTML = ''
       + '<div class="stat"><b>' + state.stars + '</b><span>收集星星</span><small>答对题目就会亮起来</small></div>'
       + '<div class="stat"><b>' + (state.streak.days || 0) + '</b><span>连续学习</span><small>每天来一次不断签</small></div>'
-      + '<div class="stat"><b>' + (state.words || []).length + '<span style="font-size:13px;color:#A3AEC0">/26</span></b><span>点亮单词</span><small>单词卡点过就点亮</small></div>'
-      + '<div class="stat"><b>' + state.badges.length + '<span style="font-size:13px;color:#A3AEC0">/8</span></b><span>成就徽章</span><small>去闯关解锁更多</small></div>';
+      + '<div class="stat"><b>' + state.badges.length + '<span style="font-size:13px;color:#A3AEC0">/' + BADGES.length + '</span></b><span>成就徽章</span><small>去闯关解锁更多</small></div>';
   }
   renderStars();
 }
@@ -3328,142 +3221,6 @@ var WORDS = [
   {l:'Z', en:'zebra', ph:'/ˈzebrə/', cn:'斑马', u:'通用词'}
 ];
 
-var pairState = {words:[], left:[], right:[], sel:null, solved:[], round:0, locked:false};
-
-function initWords(){
-  var board = $('pairBoard');
-  if(board){
-    board.addEventListener('click', function(e){
-      var b = e.target.closest('.pair-btn');
-      if(!b || pairState.locked) return;
-      if(b.classList.contains('ok')) return;
-      var side = b.getAttribute('data-side');
-      var id = Number(b.getAttribute('data-id'));
-      if(side === 'en'){
-        pairState.sel = id;
-        renderPairBoard();
-        return;
-      }
-      if(pairState.sel === null){
-        toast('先点左边的英文单词哦');
-        return;
-      }
-      if(pairState.sel === id){
-        pairState.solved.push(id);
-        pairState.sel = null;
-        state.stats.pairs = (state.stats.pairs || 0) + 1;
-        beep('ok');
-        checkBadges();
-        save();
-        renderPairBoard();
-        renderWords();
-        if(pairState.solved.length >= pairState.words.length){
-          addStars(3, true);
-          toast('全部配对成功！+3 星星', 'green');
-          var msg = $('pairMsg');
-          if(msg) msg.textContent = '太棒了，5 组全部配对成功！';
-        }else{
-          var m = $('pairMsg');
-          if(m) m.textContent = '配对成功，还剩 ' + (pairState.words.length - pairState.solved.length) + ' 组';
-        }
-      }else{
-        pairState.locked = true;
-        beep('no');
-        var el = b;
-        el.classList.add('bad');
-        setTimeout(function(){
-          el.classList.remove('bad');
-          pairState.locked = false;
-          renderPairBoard();
-        }, 420);
-        var m2 = $('pairMsg');
-        if(m2) m2.textContent = '再想想，它们的意思不太一样';
-      }
-    });
-  }
-  var btn = $('pairNew');
-  if(btn) btn.onclick = function(){ newPairRound(); };
-  newPairRound();
-}
-
-function newPairRound(){
-  pairState.words = pick(WORDS, 5);
-  pairState.left = shuffle(pairState.words.map(function(w, i){ return i; }));
-  pairState.right = shuffle(pairState.words.map(function(w, i){ return i; }));
-  pairState.sel = null;
-  pairState.solved = [];
-  pairState.round++;
-  pairState.locked = false;
-  renderPairBoard();
-  var m = $('pairMsg');
-  if(m) m.textContent = '加油，找出 5 组配对';
-}
-
-function renderPairBoard(){
-  var board = $('pairBoard');
-  if(!board) return;
-  var left = '', right = '';
-  pairState.left.forEach(function(i){
-    var w = pairState.words[i];
-    var ok = pairState.solved.indexOf(i) >= 0;
-    var sel = pairState.sel === i;
-    left += '<button class="pair-btn en' + (ok ? ' ok' : '') + (sel ? ' sel' : '') + '" data-side="en" data-id="' + i + '">'
-      + esc(w.en) + (ok ? ' ' + icon('check', 15) : '') + '</button>';
-  });
-  pairState.right.forEach(function(i){
-    var w = pairState.words[i];
-    var ok = pairState.solved.indexOf(i) >= 0;
-    right += '<button class="pair-btn cn' + (ok ? ' ok' : '') + '" data-side="cn" data-id="' + i + '">' + esc(w.cn) + '</button>';
-  });
-  board.innerHTML = '<div class="pair-col">' + left + '</div><div class="pair-col">' + right + '</div>';
-  var sc = $('pairScore');
-  if(sc) sc.textContent = state.stats.pairs + ' 对';
-}
-
-function renderWords(){
-  var grid = $('wordGrid');
-  if(!grid) return;
-  var learned = state.words || [];
-  var html = '';
-  WORDS.forEach(function(w, i){
-    var on = learned.indexOf(w.l) >= 0;
-    html += '<button class="word-card' + (on ? ' on' : '') + '" data-i="' + i + '">'
-      + '<span class="spk">' + icon('spk', 14) + '</span>'
-      + '<span class="word-letter">' + w.l + '</span>'
-      + '<span class="word-en">' + esc(w.en) + '</span>'
-      + '<span class="word-ph">' + esc(w.ph) + '</span>'
-      + '<span class="word-cn">' + esc(w.cn) + '</span>'
-      + (w.u ? '<span class="word-unit">' + esc(w.u) + '</span>' : '')
-      + '</button>';
-  });
-  grid.innerHTML = html;
-  grid.onclick = function(e){
-    var b = e.target.closest('.word-card');
-    if(!b) return;
-    var w = WORDS[Number(b.getAttribute('data-i'))];
-    if(!w) return;
-    speak(w.en, 'en-US');
-    b.classList.add('on');
-    state.stats.speaks = (state.stats.speaks || 0) + 1;
-    if((state.words || []).indexOf(w.l) < 0){
-      state.words = (state.words || []).concat([w.l]);
-      addStars(1, true);
-      bumpDaily('words', 1);
-      toast(w.en + ' — ' + w.cn, 'green');
-      renderHome();
-      renderStars();
-    }else{
-      bumpDaily('words', 1);
-      save();
-    }
-    checkBadges();
-    var pr = $('wordProgress');
-    if(pr) pr.textContent = (state.words || []).length + ' / 26';
-  };
-  var pr2 = $('wordProgress');
-  if(pr2) pr2.textContent = learned.length + ' / 26';
-}
-/* ===== END: WORDS ===== */
 
 /* ===== MODULE: POEMS ===== */
 /* 统编版（五四制）语文五年级上册：课文古诗 6 首 + 日积月累 4 首，共 10 首 */
@@ -3536,125 +3293,6 @@ var POEMS = [
   ]}
 ];
 
-function poemText(p){
-  return p.title + '。' + p.lines.map(function(l){ return l.tx; }).join('');
-}
-
-/* ---- 古诗自然朗读：优选声音 + 逐句节奏停顿 ---- */
-var poemSpeakToken = 0;
-function pickZhVoice(lang){
-  try{
-    var voices = window.speechSynthesis.getVoices() || [];
-    var prefix = (lang || 'zh-CN').slice(0,2).toLowerCase();
-    var cand = voices.filter(function(v){ return (v.lang||'').toLowerCase().indexOf(prefix) === 0; });
-    if(!cand.length) return null;
-    var good = ['natural','neural','premium','tingting','ting-ting','huihui','xiaoxiao','yaoyao',
-                'yunxi','yunyang','female','晓','婷','mirror','enhanced'];
-    function sc(v){
-      var nm = (v.name||'').toLowerCase(), k = 0;
-      for(var i=0;i<good.length;i++){ if(nm.indexOf(good[i])>=0) k += 12; }
-      if(v.localService) k += 4;
-      if((v.lang||'').toLowerCase() === (lang||'zh-CN').toLowerCase()) k += 3;
-      return k;
-    }
-    cand.sort(function(a,b){ return sc(b) - sc(a); });
-    return cand[0];
-  }catch(e){ return null; }
-}
-function speakPoemNatural(p){
-  try{
-    if(!window.speechSynthesis){ toast('这台设备暂不支持语音朗读', 'pink'); return; }
-    var token = ++poemSpeakToken;
-    window.speechSynthesis.cancel();
-    var voice = pickZhVoice('zh-CN');
-    var segs = [p.title];
-    var a = (p.author||'').split(/[·•]/).map(function(x){ return x.trim(); }).filter(function(x){ return !!x; });
-    if(a.length >= 2) segs.push(a[1]);
-    p.lines.forEach(function(l){ segs.push(l.tx); });
-    var idx = 0;
-    function next(){
-      if(token !== poemSpeakToken || idx >= segs.length) return;
-      var text = segs[idx], cur = idx;
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN';
-      if(voice) u.voice = voice;
-      u.rate = cur === 0 ? 0.76 : 0.8;
-      u.pitch = 1.05;
-      u.volume = 1;
-      var advanced = false;
-      function advance(gap){
-        if(advanced) return;
-        advanced = true;
-        if(token !== poemSpeakToken) return;
-        idx++;
-        setTimeout(next, gap);
-      }
-      u.onend = function(){ advance(cur === 0 ? 420 : (cur === 1 ? 320 : 240)); };
-      u.onerror = function(){ advance(80); };
-      var est = text.replace(/[，。！？、；：]/g,'').length * 300 / 0.8 + 1200;
-      setTimeout(function(){ if(!advanced) advance(180); }, est);
-      try{ window.speechSynthesis.speak(u); }catch(e){ advance(80); }
-    }
-    next();
-  }catch(e){ toast('朗读失败，可以换个浏览器试试', 'pink'); }
-}
-
-function initPoems(){
-  var grid = $('poemGrid');
-  if(!grid) return;
-  grid.addEventListener('click', function(e){
-    var card = e.target.closest('.poem');
-    if(!card) return;
-    var id = Number(card.getAttribute('data-id'));
-    speakPoem(id);
-  });
-}
-
-function speakPoem(id){
-  var p = null;
-  for(var i = 0; i < POEMS.length; i++){ if(POEMS[i].id === id) p = POEMS[i]; }
-  if(!p) return;
-  speakPoemNatural(p);
-  var read = state.stats.poems || [];
-  var isNew = read.indexOf(id) < 0;
-  if(isNew){
-    state.stats.poems = read.concat([id]);
-    addStars(1, true);
-    bumpDaily('poems', 1);
-    beep('ok');
-    toast('朗读《' + p.title + '》，+1 颗星星', 'green');
-  }else{
-    bumpDaily('poems', 1);
-  }
-  checkBadges();
-  save();
-  renderPoems();
-  renderHome();
-}
-
-function renderPoems(){
-  var grid = $('poemGrid');
-  if(!grid) return;
-  var read = state.stats.poems || [];
-  var html = '';
-  POEMS.forEach(function(p){
-    var isRead = read.indexOf(p.id) >= 0;
-    var lines = '';
-    p.lines.forEach(function(l){
-      lines += '<div class="pl"><span class="py">' + esc(l.py) + '</span><span class="tx">' + esc(l.tx) + '</span></div>';
-    });
-    html += '<article class="poem' + (isRead ? ' read' : '') + '" data-id="' + p.id + '">'
-      + '<div class="poem-head">'
-      +   '<div><h3>' + esc(p.title) + '</h3><p>' + esc(p.author) + '</p></div>'
-      +   '<button class="play" aria-label="朗读">' + icon('spk', 18) + '</button>'
-      + '</div>'
-      + '<div class="poem-body">' + lines + '</div>'
-      + '<div class="poem-foot"><span>点诗或喇叭即可朗读</span><span>' + (isRead ? '已朗读' : '还没读过') + '</span></div>'
-      + '</article>';
-  });
-  grid.innerHTML = html;
-}
-/* ===== END: POEMS ===== */
 
 /* ===== MODULE: MATH ===== */
 var mathState = {i:0, total:10, correct:0, q:null, done:false, fb:null, locked:false, results:[], bonus:0, unit:0, diff:0};
@@ -4427,9 +4065,6 @@ function renderLogic(){
 
 /* ===== MODULE: ADVENTURE ===== */
 var BADGES = [
-  {id:'word20', name:'单词小达人', desc:'配对成功 20 对', icon:'book'},
-  {id:'speak15', name:'听音高手', desc:'听单词发音 15 次', icon:'spk'},
-  {id:'poem8', name:'古诗小诗人', desc:'朗读全部 10 首古诗', icon:'flower'},
   {id:'math50', name:'计算小神童', desc:'口算累计答对 50 题', icon:'calc'},
   {id:'logic20', name:'逻辑思考家', desc:'逻辑题答对 20 题', icon:'grid'},
   {id:'star100', name:'星星收集者', desc:'累计收集 100 颗星', icon:'star'},
@@ -6589,9 +6224,6 @@ function bdProgressList(){
   out.push({name:'逻辑挑战', icon:'grid', color:'#7BAEE0', bg:'#E8F1FB',
     pct: Math.min(100, Math.round(ld/60*100)),
     detail: ld + ' 题 · 正确率 ' + (ld?Math.round(lc/ld*100):0) + '%'});
-  var pd = (state.stats.poems||[]).length;
-  out.push({name:'古诗花园', icon:'flower', color:'#43D08A', bg:'#E1F9EC',
-    pct: Math.round(pd/POEMS.length*100), detail: pd + ' / ' + POEMS.length + ' 首'});
   return out;
 }
 function bdWeakList(){
@@ -6686,9 +6318,6 @@ function doLucky(){
 function badgeProgress(id){
   var s = state.stats || {};
   var map = {
-    word20:[Math.min(s.pairs||0, 20), 20],
-    speak15:[Math.min(s.speaks||0, 15), 15],
-    poem8:[Math.min((s.poems||[]).length, 10), 10],
     math50:[Math.min(s.mathCorrect||0, 50), 50],
     logic20:[Math.min(s.logicCorrect||0, 20), 20],
     star100:[Math.min(state.stars||0, 100), 100],
@@ -6933,8 +6562,7 @@ var KM_SUBJECTS = {
   en:{name:'英语', icon:'book', color:'#2FC5B5', bg:'#DDF8F4'},
   cn:{name:'语文', icon:'pen', color:'#E5A93A', bg:'#FFF3DC'},
   math:{name:'数学', icon:'calc', color:'#8B9CC4', bg:'#EEF1F8'},
-  logic:{name:'逻辑', icon:'grid', color:'#7BAEE0', bg:'#E8F1FB'},
-  poem:{name:'古诗', icon:'flower', color:'#43D08A', bg:'#E1F9EC'}
+  logic:{name:'逻辑', icon:'grid', color:'#7BAEE0', bg:'#E8F1FB'}
 };
 var kmState = {filter:'all'};
 function kmBump(kind, key, ok){
@@ -6983,9 +6611,6 @@ function kmNodes(){
     out.push({subj:'logic', key:t, name:t, tip:'逻辑推理训练',
       pct:pct, detail:st.done?(st.correct+'/'+st.done+' 题正确'):'还没练习'});
   });
-  var pd = (state.stats.poems||[]).length;
-  out.push({subj:'poem', key:'all', name:'课本古诗', tip:'统编五四制五上 · 10 首',
-    pct:Math.round(pd/POEMS.length*100), detail:pd+'/'+POEMS.length+' 首已朗读'});
   return out;
 }
 function kmRing(pct){
@@ -7057,7 +6682,6 @@ function kmGo(subj, key){
   else if(subj === 'cn'){ cnState.tab = key; cnState.quiz = null; go('cn'); }
   else if(subj === 'math'){ mathState.unit = Number(key)||0; initMath(); go('math'); toast('已切换到「'+mathUnitName(mathState.unit)+'」','blue'); }
   else if(subj === 'logic'){ logicState.type = key; startLogicRound(); go('logic'); toast('已切换到「'+key+'」专练','blue'); }
-  else if(subj === 'poem'){ go('poems'); }
 }
 function initMap(){
   var tabs = $('kmTabs');
@@ -7094,9 +6718,7 @@ function boot(){
   if(typeof rvInit === 'function') rvInit();
   if(typeof pvInit === 'function') pvInit();
   bindBackup();
-  if(typeof initWords === 'function') initWords();
   if(typeof initEnglish === 'function') initEnglish();
-  if(typeof initPoems === 'function') initPoems();
   if(typeof initCn === 'function') initCn();
   if(typeof initMath === 'function') initMath();
   if(typeof initLogic === 'function') initLogic();
